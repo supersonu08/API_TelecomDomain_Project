@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="10" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-04-04T03:01:50 IST" name="Suite" finished-at="2026-04-04T03:02:07 IST" duration-ms="17340">
+    <groups>
+    </groups>
+    <test started-at="2026-04-04T03:01:50 IST" name="Test" finished-at="2026-04-04T03:02:07 IST" duration-ms="17340">
+      <class name="com.tests.API_TestsP1">
+        <test-method signature="AddNewUser()[pri:1, instance:com.tests.API_TestsP1@533377b]" started-at="2026-04-04T03:01:50 IST" name="AddNewUser" finished-at="2026-04-04T03:01:53 IST" duration-ms="2827" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- AddNewUser -->
+        <test-method signature="GetUserProfile()[pri:0, instance:com.tests.API_TestsP1@533377b]" started-at="2026-04-04T03:01:53 IST" name="GetUserProfile" finished-at="2026-04-04T03:01:55 IST" depends-on-methods="com.tests.API_TestsP1.AddNewUser" duration-ms="1589" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- GetUserProfile -->
+        <test-method signature="UpdateUser()[pri:0, instance:com.tests.API_TestsP1@533377b]" started-at="2026-04-04T03:01:55 IST" name="UpdateUser" finished-at="2026-04-04T03:01:56 IST" depends-on-methods="com.tests.API_TestsP1.GetUserProfile" duration-ms="1600" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- UpdateUser -->
+      </class> <!-- com.tests.API_TestsP1 -->
+      <class name="com.tests.API_TestsP2">
+        <test-method signature="LogInUser()[pri:1, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:01:56 IST" name="LogInUser" finished-at="2026-04-04T03:01:58 IST" duration-ms="1643" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- LogInUser -->
+        <test-method signature="AddContact()[pri:2, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:01:58 IST" name="AddContact" finished-at="2026-04-04T03:01:59 IST" duration-ms="1579" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- AddContact -->
+        <test-method signature="GetContactList()[pri:3, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:01:59 IST" name="GetContactList" finished-at="2026-04-04T03:02:01 IST" duration-ms="1662" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- GetContactList -->
+        <test-method signature="GetContact()[pri:4, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:02:01 IST" name="GetContact" finished-at="2026-04-04T03:02:03 IST" duration-ms="1559" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- GetContact -->
+        <test-method signature="UpdateContact1()[pri:5, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:02:03 IST" name="UpdateContact1" finished-at="2026-04-04T03:02:04 IST" duration-ms="1565" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- UpdateContact1 -->
+        <test-method signature="UpdateContact2()[pri:6, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:02:04 IST" name="UpdateContact2" finished-at="2026-04-04T03:02:06 IST" duration-ms="1630" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- UpdateContact2 -->
+        <test-method signature="LogoutUser()[pri:7, instance:com.tests.API_TestsP2@4bf3798b]" started-at="2026-04-04T03:02:06 IST" name="LogoutUser" finished-at="2026-04-04T03:02:07 IST" duration-ms="1648" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- LogoutUser -->
+      </class> <!-- com.tests.API_TestsP2 -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>

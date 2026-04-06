@@ -1,0 +1,24 @@
+package com.tests;
+
+import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.*;
+import io.restassured.response.Response;
+
+public class API_Tests {
+  @Test
+  public void AddNewUser() {
+	  	 
+         given()
+         .header("Content-Type","application/json")
+         .body(Userpayload.createuser())
+         
+         .when().post("/users")
+         
+         .then()
+         .statusCode(201);
+      
+      
+	  
+  }
+}

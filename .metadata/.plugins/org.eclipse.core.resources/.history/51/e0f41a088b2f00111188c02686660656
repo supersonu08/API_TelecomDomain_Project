@@ -1,0 +1,12 @@
+package com.base;
+
+public class BaseTest {
+	
+	public static String baseUrl ="https://thinking-tester-contact-list.herokuapp.com";
+	
+	static {
+		
+		RestAssured.baseURI =
+	}
+    
+}

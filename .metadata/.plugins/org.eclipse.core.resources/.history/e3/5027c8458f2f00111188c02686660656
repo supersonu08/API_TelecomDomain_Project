@@ -1,0 +1,37 @@
+package com.tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.base.BaseTest;
+import com.payload.CreateUser;
+
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.*;
+
+public class API_Tests extends BaseTest{
+  @Test
+  public void AddNewUser() {
+	  
+	      CreateUser user = new CreateUser();
+	      user.setFirstName("Naveen");
+	      user.setLastName("Pargi");
+	      user.setEmail("testapi"+ System.currentTimeMillis()+ "@gmail.com");
+	      user.setPassword("apipass1");
+	  	 
+       Response res = given()
+         .header("Content-Type","application/json")
+         .body(user)
+         
+         .when().post("/users");
+         
+       Assert.assertEquals(res.statusCode(), 201);
+       Assert.assertEquals(res.statusLine(), "created");
+       
+        System.out.println(res.asPrettyString());
+      
+      
+	  
+  }
+}

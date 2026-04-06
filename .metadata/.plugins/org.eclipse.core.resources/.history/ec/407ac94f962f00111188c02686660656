@@ -1,0 +1,17 @@
+package com.payload;
+
+public class ContactUser {
+	
+private String firstName;
+private String lastName;
+private String birthdate;
+private String email;
+private int phone;
+private String street1;
+private String street2;
+private String city;
+private String stateProvince;
+private int postalCode;
+private String country;
+
+}

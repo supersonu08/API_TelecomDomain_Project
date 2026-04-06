@@ -1,0 +1,36 @@
+package com.tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.base.BaseTest;
+import com.payload.LoginUser;
+import static io.restassured.RestAssured.*;
+import io.restassured.response.Response;
+
+public class API_TestsP2 extends BaseTest {
+	
+	String token2;
+	String id;
+  @Test
+  public void  LogInUser() {
+	  
+	  LoginUser login = new LoginUser();
+	  login.setEmail("navpargi123@gmail.com");
+	  login.setPassword("apitestingproject");
+	  
+	  Response res = given()
+			         .header("Content-Type","application/json")
+			         .body(login)
+			         .when().post("/users/login");
+	  token2 = res.jsonPath().getString("token");
+	  id = res.jsonPath().getString("id");
+	  
+	 Assert.assertEquals(res.getStatusCode(),200);
+	 Assert.assertTrue(res.getStatusLine().contains("OK"));
+	  
+	  System.out.println(res.asPrettyString());			  	  
+  }
+ 
+  
+}

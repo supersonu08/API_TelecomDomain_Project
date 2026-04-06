@@ -1,0 +1,160 @@
+package com.tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.base.BaseTest;
+import com.payload.ContactUser;
+import com.payload.LoginUser;
+import static io.restassured.RestAssured.*;
+import io.restassured.response.Response;
+
+public class API_TestsP2 extends BaseTest {
+	
+	String token2;
+	String id;
+  @Test
+  public void  LogInUser() {
+	  
+	  LoginUser login = new LoginUser();
+	  login.setEmail("navpargi123@gmail.com");
+	  login.setPassword("apitestingproject");
+	  
+	  Response res = given()
+			         .header("Content-Type","application/json")
+			         .body(login)
+			         .when().post("/users/login");
+	  token2 = res.jsonPath().getString("token");
+	 
+	  
+	 Assert.assertEquals(res.getStatusCode(),200);
+	 Assert.assertTrue(res.getStatusLine().contains("OK"));
+	  
+	  System.out.println(res.asPrettyString());			  	  
+  }
+  
+@Test(dependsOnMethods = "LogInUser")
+public void AddContact() {
+	
+	ContactUser contact = new ContactUser();
+	contact.setFirstName("John");
+	contact.setLastName("Doe");
+	contact.setBirthdate("1970-01-01");
+	contact.setEmail("Doe@gmail.com");
+	contact.setPhone("8005555555");
+	contact.setStreet1("1 Main St.");
+	contact.setStreet2("Apartment A");
+	contact.setCity("Downtown");
+	contact.setStateProvince("KS");
+	contact.setPostalCode(12345);
+	contact.setCountry( "USA");
+			
+	Response res = given()
+	              .header("Content-Type","application/json")
+	              .header("Authorization","Bearer "+ token2)
+	              .body(contact)
+	              
+	              .when().post("/contacts");
+	 id = res.jsonPath().getString("_id");
+	Assert.assertEquals(res.getStatusCode(),201);
+	Assert.assertTrue(res.getStatusLine().contains("Created"));
+	System.out.println(res.asPrettyString());		
+}
+
+@Test(dependsOnMethods = "AddContact")
+public void GetContactList() {
+	  
+	      
+     Response res = given()
+       .header("Content-Type","application/json")
+       .header("Authorization","Bearer "+ token2)
+               
+       .when().get("/contacts/");
+      
+     Assert.assertEquals(res.statusCode(),200);
+     Assert.assertTrue(res.statusLine().contains("OK"));
+     
+     System.out.println(res.asPrettyString());           	  
+}
+@Test(dependsOnMethods = "GetContactList")
+public void GetContact() {
+	  
+	      
+     Response res = given()
+       .header("Content-Type","application/json")
+       .header("Authorization","Bearer "+ token2)
+               
+       .when().get("/contacts/"+id);
+      
+     Assert.assertEquals(res.statusCode(),200);
+     Assert.assertTrue(res.statusLine().contains("OK"));
+     
+     System.out.println(res.asPrettyString());           	  
+}
+
+@Test(dependsOnMethods = "GetContact")
+public void UpdateContact1() {
+	
+	ContactUser contact = new ContactUser();
+	contact.setFirstName("Jason");
+	contact.setLastName("Doe");
+	contact.setBirthdate("1970-01-01");
+	contact.setEmail("Naveen"+System.currentTimeMillis()+"@gmail.com");
+	contact.setPhone("73280599991");
+	contact.setStreet1("1 Main St.");
+	contact.setStreet2("Apartment A");
+	contact.setCity("UDAIPUR");
+	contact.setStateProvince("KS");
+	contact.setPostalCode(12345);
+	contact.setCountry( "INDIA");
+			
+	Response res = given()
+	              .header("Content-Type","application/json")
+	              .header("Authorization","Bearer "+ token2)
+	              .body(contact)
+	              
+	              .when().put("/contacts/"+id);
+	
+	Assert.assertEquals(res.getStatusCode(),200);
+	Assert.assertTrue(res.getStatusLine().contains("OK"));
+	System.out.println(res.asPrettyString());		
+}
+
+@Test(dependsOnMethods = "UpdateContact1")
+public void UpdateContact2() {
+	
+	ContactUser contact = new ContactUser();
+	contact.setFirstName("NaveenOG");
+	
+			
+	Response res = given()
+	              .header("Content-Type","application/json")
+	              .header("Authorization","Bearer "+ token2)
+	              .body(contact)
+	              
+	              .when().patch("/contacts/"+id);
+	
+	Assert.assertEquals(res.getStatusCode(),200);
+	Assert.assertTrue(res.getStatusLine().contains("OK"));
+	
+	
+	System.out.println(res.asPrettyString());		
+}
+
+@Test(dependsOnMethods = "UpdateContact2")
+public void LogoutUser() {
+			
+	Response res = given()
+	              .header("Content-Type","application/json")
+	              .header("Authorization","Bearer "+ token2)
+	              	              
+	              .when().post("/users/logout");
+	
+	Assert.assertEquals(res.getStatusCode(),200);
+	Assert.assertTrue(res.getStatusLine().contains("OK"));
+	
+	
+	System.out.println(res.asPrettyString());		
+}
+
+}

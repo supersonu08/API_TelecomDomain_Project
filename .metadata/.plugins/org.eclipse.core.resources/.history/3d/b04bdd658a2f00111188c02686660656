@@ -1,0 +1,7 @@
+package com.base;
+
+public class BaseTest {
+	
+	RestAssured.baseURI baseUrl ="https://thinking-tester-contact-list.herokuapp.com";
+
+}

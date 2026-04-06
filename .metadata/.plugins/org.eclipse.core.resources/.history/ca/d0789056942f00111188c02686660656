@@ -1,0 +1,11 @@
+package com.tests;
+
+import org.testng.annotations.Test;
+
+public class API_TestsP2 {
+  @Test
+  public void  LogInUser() {
+	  
+	  
+  }
+}
